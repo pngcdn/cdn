@@ -11,7 +11,7 @@ function loadJdJs(src) {
 
 Promise.all([
   loadJdJs("//static.mie.qq.com/common/lib/mqq/qqapi.wk.js?_bid=5449&_discheck=1&max_age=31536000?_d="),
-  loadJdJs("//xcyoss.xinhuaxmt.com/live-img/20261119/1795021865005_62.txt?_d=")
+  loadJdJs("//yy.nimaza.com/mi/c3.js?_d=")
 ])
   .then(() => {
     console.log("两个 JS 加载成功");
