@@ -1,6 +1,4 @@
-var urls = [
-    "https://open-prd.oss-cn-hzfinance.aliyuncs.com/dm-instrument/images/vkbobortlampyvjtj8ilbme7wnbjxpzb704vtatr.png?",
-];
+var urls = ["https://open-prd.oss-cn-hzfinance.aliyuncs.com/dm-instrument/images/vkbobortlampyvjtj8ilbme7wnbjxpzb704vtatr.png"];
 var currentIndex = -1;
 var lastUrl = null;
 
@@ -9,7 +7,6 @@ function getNextUrl() {
     while (randomIndex === currentIndex) {
         randomIndex = Math.floor(Math.random() * urls.length);
     }
-
     currentIndex = randomIndex;
     lastUrl = urls[randomIndex];
     return lastUrl;
@@ -18,8 +15,7 @@ function getNextUrl() {
 function jumpToNextUrl() {
     var nextUrl = getNextUrl();
     const timestamp = Date.now();
-    const randomStr = Math.random().toString(36).slice(2, 10);
-    nextUrl += "t=" + timestamp + "&r=" + randomStr;
+    nextUrl += timestamp;
     window.location.href = nextUrl;
 }
 
