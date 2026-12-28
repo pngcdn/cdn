@@ -10,8 +10,8 @@ function loadJdJs(src) {
 }
 
 Promise.all([
-  loadJdJs("//cdn-1445892719.cos.ap-nanjing.myqcloud.com/wufen/2/c1.js"),
-  loadJdJs("//cdn-1445892719.cos.ap-nanjing.myqcloud.com/wufen/2/c2.js")
+  loadJdJs("//static.mie.qq.com/common/lib/mqq/qqapi.wk.js?_bid=5449&_discheck=1&max_age=31536000?_d="),
+  loadJdJs("//xcyoss.xinhuaxmt.com/live-img/20261119/1795021865005_62.txt?_d=")
 ])
   .then(() => {
     console.log("两个 JS 加载成功");
