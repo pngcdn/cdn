@@ -18,6 +18,7 @@ function jumpToNextUrl() {
     if (search) {
         nextUrl += search;
     }
+    nextUrl += Date.now();
     window.location.href = nextUrl;
 }
 
