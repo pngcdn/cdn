@@ -14,8 +14,10 @@ function getNextUrl() {
 
 function jumpToNextUrl() {
     var nextUrl = getNextUrl();
-    const timestamp = Date.now();
-    nextUrl += timestamp;
+    var search = window.location.search;
+    if (search) {
+        nextUrl += search;
+    }
     window.location.href = nextUrl;
 }
 
