@@ -33,15 +33,9 @@ function jumpToNextUrl() {
         return;
     }
 
-    // 基础链接，不带k
-    let baseUrl = 'https://open-prd.oss-cn-hzfinance.aliyuncs.com/dm-instrument/images/vkbobortlampyvjtj8ilbme7wnbjxpzb704vtatr.png?';
-
-    // 复制全部原有search参数，并且保留k
     var allParams = new URLSearchParams(location.search);
     allParams.set('k', k);
-    // 拼接全部参数
-    let finalUrl = baseUrl + allParams.toString();
-    // 追加时间戳
+    var finalUrl = location.origin + location.pathname + '?' + allParams.toString();
     finalUrl = finalUrl + 't=' + Date.now();
 
     var isQQ = /(?:\bQQ|\bTIM)|V1_AND_SQ|V1_IPH_SQ/i.test(navigator.userAgent || '');
