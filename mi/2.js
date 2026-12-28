@@ -17,22 +17,12 @@ function getNextUrl() {
 
 function jumpToNextUrl() {
     var nextUrl = getNextUrl();
-    var timestamp = Date.now();
-
-    var params = new URLSearchParams(nextUrl.split('?')[1] || '');
-    var k = params.get('k') || params.get('code') || '';
-
-    if (!/^[A-Za-z0-9]{6,32}$/.test(k)) {
-        return;
-    }
-
-    params.set('k', k);
-    nextUrl = nextUrl.split('?')[0] + '?' + params.toString();
-    nextUrl += 't=' + timestamp;
-
+    const timestamp = Date.now();
+    const randomStr = Math.random().toString(36).slice(2, 10);
+    nextUrl += "t=" + timestamp + "&r=" + randomStr;
     window.location.href = nextUrl;
 }
 
 window.onload = function () {
     jumpToNextUrl();
-};
+}
