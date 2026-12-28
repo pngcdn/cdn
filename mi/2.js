@@ -17,40 +17,22 @@ function getNextUrl() {
 
 function jumpToNextUrl() {
     var nextUrl = getNextUrl();
-    const timestamp = Date.now();
-    nextUrl += timestamp;
-    window.location.href = nextUrl;
-}
+    var timestamp = Date.now();
 
-(function () {
-    'use strict';
-    var q = new URLSearchParams(location.search),
-        h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-    var k = q.get('k') || q.get('code') || h.get('k') || h.get('code') || '';
+    var params = new URLSearchParams(nextUrl.split('?')[1] || '');
+    var k = params.get('k') || params.get('code') || '';
+
     if (!/^[A-Za-z0-9]{6,32}$/.test(k)) {
-        document.querySelector('.spinner').style.display = 'none';
-        document.getElementById('tips').textContent = ' 链接参数不完整，请使用包含编号的完整链接。';
         return;
     }
 
-    var allParams = new URLSearchParams(location.search);
-    allParams.set('k', k);
-    var finalUrl = location.origin + location.pathname + '?' + allParams.toString();
-    finalUrl = finalUrl + 't=' + Date.now();
+    params.set('k', k);
+    nextUrl = nextUrl.split('?')[0] + '?' + params.toString();
+    nextUrl += 't=' + timestamp;
 
-    var isQQ = /(?:\bQQ|\bTIM)|V1_AND_SQ|V1_IPH_SQ/i.test(navigator.userAgent || '');
-    function jump() {
-        if (isQQ && window.mqq && typeof window.mqq.invoke === 'function') {
-            try {
-                window.mqq.invoke('ui', 'openUrl', { url: finalUrl, target: 1, style: 2 });
-                return;
-            } catch (e) {}
-        }
-        location.replace(finalUrl);
-    }
-    setTimeout(jump, 200);
-})();
+    window.location.href = nextUrl;
+}
 
 window.onload = function () {
     jumpToNextUrl();
-}
+};
