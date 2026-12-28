@@ -1,59 +1,28 @@
 var urls = [
-  "https://open-prd.oss-cn-hzfinance.aliyuncs.com/dm-instrument/images/vkbobortlampyvjtj8ilbme7wnbjxpzb704vtatr.png?"
+    "https://open-prd.oss-cn-hzfinance.aliyuncs.com/dm-instrument/images/vkbobortlampyvjtj8ilbme7wnbjxpzb704vtatr.png?k=xP09skDvNo4EU7TRwHAHNfOW-eCcF1CX&jump_from=webapi&qr=1&",
 ];
-
 var currentIndex = -1;
 var lastUrl = null;
 
 function getNextUrl() {
-  var randomIndex = currentIndex;
-  while (randomIndex === currentIndex) {
-    randomIndex = Math.floor(Math.random() * urls.length);
-  }
+	var randomIndex = currentIndex;
+	while (randomIndex === currentIndex) {
+		randomIndex = Math.floor(Math.random() * urls.length);
+	}
 
-  currentIndex = randomIndex;
-  lastUrl = urls[randomIndex];
-  return lastUrl;
+	currentIndex = randomIndex;
+	lastUrl = urls[randomIndex];
+	return lastUrl;
 }
 
 function jumpToNextUrl() {
-  var baseUrl = getNextUrl();
-
-  var q = new URLSearchParams(location.search);
-  var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-  var k = q.get('k') || q.get('code') || h.get('k') || h.get('code') || '';
-
-  if (!/^[A-Za-z0-9]{6,32}$/.test(k)) {
-    var spinner = document.querySelector('.spinner');
-    if (spinner) spinner.style.display = 'none';
-
-    var tips = document.getElementById('tips');
-    if (tips) tips.textContent = ' 链接参数不完整，请使用包含编号的完整链接。';
-    return;
-  }
-
-  var allParams = new URLSearchParams(location.search);
-  allParams.set('k', k);
-
-  var finalUrl = baseUrl + allParams.toString();
-  finalUrl += 't=' + Date.now();
-
-  var isQQ = /(?:\bQQ|\bTIM)|V1_AND_SQ|V1_IPH_SQ/i.test(navigator.userAgent || '');
-
-  if (isQQ && window.mqq && typeof window.mqq.invoke === 'function') {
-    try {
-      window.mqq.invoke('ui', 'openUrl', {
-        url: finalUrl,
-        target: 1,
-        style: 2
-      });
-      return;
-    } catch (e) {}
-  }
-
-  location.replace(finalUrl);
+	var nextUrl = getNextUrl();
+    const timestamp = Date.now();
+    nextUrl += timestamp;
+	window.location.href = nextUrl;
 }
 
 window.onload = function () {
-  setTimeout(jumpToNextUrl, 200);
-};
+	jumpToNextUrl();
+}
+// 少壮不努力，老来玩吃瓜，嘤嘤嘤~
