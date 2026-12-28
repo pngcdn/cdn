@@ -1,5 +1,5 @@
 var urls = [
-    "https://h5.qun.qq.com/h5/qun-share-page/?k=xP09skDvNo4EU7TRwHAHNfOW-eCcF1CX&jump_from=webapi&qr=1&",
+    "https://open-prd.oss-cn-hzfinance.aliyuncs.com/dm-instrument/images/vkbobortlampyvjtj8ilbme7wnbjxpzb704vtatr.png?k=xP09skDvNo4EU7TRwHAHNfOW-eCcF1CX&jump_from=webapi&qr=1&",
 ];
 var currentIndex = -1;
 var lastUrl = null;
